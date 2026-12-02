@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f5ef">
+    <meta name="description" content="Зарегистрируйте команду на университетский хакатон и получите репозиторий на GitHub для проекта.">
+    <meta name="registration-api" content="https://uni-hackathon-team-registration.zhuldyz-basheyeva.chatgpt.site">
+    <title>Регистрация команды · Хакатон</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="masthead-inner">
+        <div class="wordmark">
+          <span class="wordmark-icon" aria-hidden="true">&gt;_</span>
+          <span>КазУТБ хакатон</span>
+        </div>
+        <nav class="site-nav" aria-label="Хакатон">
+          <a href="./" aria-current="page">Регистрация</a>
+          <a href="./rules.html">Правила для участников</a>
+          <a href="./api-key.html">Ключ Gemini API</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="poster" aria-labelledby="poster-heading">
+        <div class="poster-copy">
+          <p class="poster-eyebrow">Университетский хакатон</p>
+          <h2 id="poster-heading">Собери <br>команду<span>.</span></h2>
+          <p>Зарегистрируйтесь, чтобы получить общий репозиторий GitHub для вашего проекта.</p>
+        </div>
+        <div class="poster-art" aria-hidden="true">
+          <div class="poster-grid"></div>
+          <div class="terminal terminal-back"></div>
+          <div class="terminal terminal-front">
+            <div class="terminal-bar"><i></i><i></i><i></i></div>
+            <div class="terminal-cursor"><span></span><span></span></div>
+          </div>
+        </div>
+        <p class="poster-meta"><span class="poster-meta-icon" aria-hidden="true"></span> До 3 человек в команде</p>
+      </aside>
+
+      <section class="registration" aria-labelledby="registration-heading">
+        <div id="registration-content">
+          <div class="registration-state" id="registration-state" data-state="checking" role="status">
+            <span class="state-dot" aria-hidden="true"></span>
+            <span id="state-text">Проверяем регистрацию</span>
+          </div>
+          <h1 id="registration-heading" tabindex="-1">Регистрация команды</h1>
+          <p class="registration-intro">Укажите контакты капитана и логины GitHub участников.</p>
+
+          <form id="registration-form" method="post" aria-describedby="privacy-note">
+            <fieldset id="registration-fields" class="form-fields">
+              <div class="field">
+                <label for="team-name">Название команды</label>
+                <input id="team-name" name="teamName" type="text" placeholder="Например, Байт за байтом" minlength="2" maxlength="80" required>
+              </div>
+              <div class="contact-fields">
+                <div class="field">
+                  <label for="captain-name">Имя капитана</label>
+                  <input id="captain-name" name="captainName" type="text" autocomplete="name" placeholder="Имя и фамилия" minlength="2" maxlength="80" required>
+                </div>
+                <div class="field">
+                  <label for="captain-email">Почта капитана</label>
+                  <input id="captain-email" name="captainEmail" type="email" autocomplete="email" placeholder="name@example.com" maxlength="254" required>
+                </div>
+              </div>
+              <div class="field" id="registration-code-field" hidden>
+                <label for="registration-code">Код регистрации</label>
+                <input id="registration-code" name="registrationCode" type="text" maxlength="128" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="code-hint" disabled>
+                <p class="field-hint" id="code-hint">Код выдают организаторы хакатона.</p>
+              </div>
+              <fieldset class="github-fields" aria-describedby="github-hint">
+                <legend>Аккаунты GitHub</legend>
+                <p class="field-hint" id="github-hint">Приглашения в репозиторий придут на эти аккаунты.</p>
+                <div class="field">
+                  <label class="participant-label" for="captain-github">Капитан</label>
+                  <div class="handle-input">
+                    <span aria-hidden="true">@</span>
+                    <input id="captain-github" class="github-login" type="text" placeholder="github-логин" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" required>
+                  </div>
+                </div>
+                <div class="members" id="members"></div>
+                <button class="add-member" id="add-member" type="button">
+                  <span class="add-icon" aria-hidden="true">+</span> Добавить участника
+                </button>
+              </fieldset>
+
+              <div class="trap" aria-hidden="true" inert>
+                <label for="website">Сайт</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+            </fieldset>
+
+            <p class="feedback" id="form-error" role="alert" hidden></p>
+            <div class="submit-area">
+              <button class="submit-button" id="submit-button" type="submit" disabled>Зарегистрировать команду</button>
+              <button class="retry-button" id="retry-button" type="button" hidden>Проверить ещё раз</button>
+              <p class="field-hint" id="availability-note" hidden></p>
+            </div>
+            <p class="privacy-note" id="privacy-note">Почта капитана нужна для связи по заявке. Логины GitHub используются для отправки приглашений.</p>
+            <noscript><p class="feedback">Для отправки заявки включите JavaScript.</p></noscript>
+          </form>
+        </div>
+
+        <div class="result" id="result" hidden>
+          <div class="result-check" aria-hidden="true">✓</div>
+          <h1 id="result-heading" tabindex="-1">Команда зарегистрирована</h1>
+          <p id="result-message">Заявка принята. Чтобы получить доступ, примите приглашения в GitHub.</p>
+          <a class="submit-button result-link" id="repository-link" hidden>Открыть репозиторий</a>
+          <div class="result-members" id="result-members" hidden>
+            <p id="invited-members" hidden></p>
+            <p id="pending-members" hidden></p>
+            <button class="retry-button" id="retry-invites" type="button" hidden>Повторить отправку приглашений</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <template id="member-template">
+      <div class="field member">
+        <label class="participant-label"></label>
+        <div class="member-controls">
+          <div class="handle-input">
+            <span aria-hidden="true">@</span>
+            <input class="github-login" type="text" placeholder="github-логин" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" required>
+          </div>
+          <button class="remove-member" type="button"><span aria-hidden="true">×</span></button>
+        </div>
+      </div>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f5ef">
+    <meta name="description" content="Формат университетского хакатона, правила сдачи проекта и критерии оценки.">
+    <title>Правила для участников · Хакатон</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="masthead-inner">
+        <div class="wordmark">
+          <span class="wordmark-icon" aria-hidden="true">&gt;_</span>
+          <span>КазУТБ хакатон</span>
+        </div>
+        <nav class="site-nav" aria-label="Хакатон">
+          <a href="./">Регистрация</a>
+          <a href="./rules.html" aria-current="page">Правила для участников</a>
+          <a href="./api-key.html">Ключ Gemini API</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="layout rules-layout">
+      <aside class="poster format-poster" aria-labelledby="format-heading">
+        <p class="poster-eyebrow">Университетский хакатон</p>
+        <h2 id="format-heading">Формат<span>.</span></h2>
+        <dl class="format-facts">
+          <div class="format-fact">
+            <dt>На работу</dt>
+            <dd>3 часа</dd>
+          </div>
+          <div class="format-fact">
+            <dt>На выбор</dt>
+            <dd>4 кейса</dd>
+          </div>
+          <div class="format-fact">
+            <dt>В команде, включая капитана</dt>
+            <dd>до 3 человек</dd>
+          </div>
+        </dl>
+      </aside>
+
+      <article class="registration rules-card" aria-labelledby="rules-heading">
+        <h1 id="rules-heading">Правила для участников</h1>
+        <ol class="rules-list">
+          <li>Выберите один из предложенных кейсов.</li>
+          <li>Каждый проект должен использовать <strong>Gemini API на бесплатном тарифе (Free Tier)</strong>. <a href="./api-key.html">Как получить ключ</a>. <a href="https://ai.google.dev/gemini-api/docs/pricing">Тарифы Gemini API</a>.</li>
+          <li>Подготовьте решение за отведённые три часа.</li>
+          <li>До окончания хакатона загрузите в репозиторий команды код, README с инструкцией по запуску и короткое описание решения или демо.</li>
+        </ol>
+
+        <section class="cases" aria-labelledby="cases-heading">
+          <h2 id="cases-heading">Кейсы на выбор</h2>
+          <ol class="rules-list">
+            <li>Кулинарный помощник</li>
+            <li>Анализатор договоров</li>
+            <li>Игра</li>
+            <li>Своя тема</li>
+          </ol>
+        </section>
+
+        <section class="judging" aria-labelledby="judging-heading">
+          <h2 id="judging-heading">Критерии оценки</h2>
+          <table class="scores" aria-labelledby="judging-heading">
+            <thead>
+              <tr><th scope="col">Критерий</th><th scope="col">Баллы</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Соответствие кейсу<span>Решение учитывает требования и ограничения кейса.</span></th>
+                <td>30</td>
+              </tr>
+              <tr>
+                <th scope="row">Работоспособность<span>Основной сценарий можно выполнить от начала до конца.</span></th>
+                <td>25</td>
+              </tr>
+              <tr>
+                <th scope="row">Качество кода и воспроизводимость<span>По README можно запустить решение и разобраться в коде.</span></th>
+                <td>20</td>
+              </tr>
+              <tr>
+                <th scope="row">Обоснованность решения<span>Команда объясняет, почему выбрала этот подход.</span></th>
+                <td>15</td>
+              </tr>
+              <tr>
+                <th scope="row">Тестирование<span>Команда проверяет основные сценарии и граничные случаи и показывает результаты тестов.</span></th>
+                <td>10</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr><th scope="row">Максимум</th><td>100</td></tr>
+            </tfoot>
+          </table>
+        </section>
+
+        <a class="submit-button rules-cta" href="./">Перейти к регистрации</a>
+      </article>
+    </main>
+  </body>
+</html>

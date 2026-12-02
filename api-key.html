@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f5ef">
+    <meta name="description" content="Как получить ключ Gemini API в Google AI Studio и подключить его к проекту хакатона.">
+    <title>Ключ Gemini API · Хакатон</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="masthead-inner">
+        <div class="wordmark">
+          <span class="wordmark-icon" aria-hidden="true">&gt;_</span>
+          <span>КазУТБ хакатон</span>
+        </div>
+        <nav class="site-nav" aria-label="Хакатон">
+          <a href="./">Регистрация</a>
+          <a href="./rules.html">Правила для участников</a>
+          <a href="./api-key.html" aria-current="page">Ключ Gemini API</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="layout guide-layout">
+      <article class="registration guide" aria-labelledby="guide-heading">
+        <h1 id="guide-heading">Как получить ключ Gemini API</h1>
+
+        <ol class="guide-steps">
+          <li>
+            <h2>Откройте Google AI Studio</h2>
+            <p>Войдите в аккаунт Google на <a href="https://aistudio.google.com/apikey">странице ключей Google AI Studio</a> и нажмите <strong>Create API key</strong>.</p>
+            <figure>
+              <img src="./ai-studio-api-keys.png" width="499" height="331" alt="Страница API Keys в Google AI Studio с кнопкой Create API key">
+            </figure>
+          </li>
+          <li>
+            <h2>Создайте ключ для проекта на Free Tier</h2>
+            <p>Введите имя для ключа и выберите проект Google AI Studio на бесплатном тарифе. Если в списке есть <strong>Default Gemini Project</strong> с тарифом Free Tier, можно выбрать его. Нажмите <strong>Create key</strong>.</p>
+            <figure>
+              <img src="./ai-studio-create-key.png" width="458" height="290" alt="Форма создания ключа с полями имени и проекта и кнопкой Create key" loading="lazy">
+            </figure>
+          </li>
+          <li>
+            <h2>Скопируйте ключ и добавьте его в проект</h2>
+            <p>Откройте сведения о созданном ключе и нажмите <strong>Copy key</strong>. Для локальной разработки сохраните ключ в файле <code>.env</code>.</p>
+            <pre><code>GEMINI_API_KEY=ваш_ключ</code></pre>
+            <p>Добавьте <code>.env</code> в <code>.gitignore</code>, чтобы файл не попал на GitHub. В веб-приложении храните ключ в переменных окружения сервера и обращайтесь к Gemini API с сервера.</p>
+          </li>
+        </ol>
+
+        <p class="guide-reference"><a href="https://aistudio.google.com/docs/api-key">Документация Google по ключам Gemini API</a></p>
+      </article>
+    </main>
+  </body>
+</html>
