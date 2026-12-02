@@ -66,10 +66,14 @@
                 <div class="field">
                   <label for="captain-email">Почта капитана</label>
                   <input id="captain-email" name="captainEmail" type="email" autocomplete="email" placeholder="name@example.com" maxlength="254" required>
+                  <div class="email-verification" id="email-verification" hidden>
+                    <button class="retry-button" id="send-code" type="button" disabled>Отправить код</button>
+                    <p class="field-hint" id="send-code-status" role="status"></p>
+                  </div>
                 </div>
               </div>
               <div class="field" id="registration-code-field" hidden>
-                <label for="registration-code">Код регистрации</label>
+                <label id="registration-code-label" for="registration-code">Код регистрации</label>
                 <input id="registration-code" name="registrationCode" type="text" maxlength="128" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="code-hint" disabled>
                 <p class="field-hint" id="code-hint">Код выдают организаторы хакатона.</p>
               </div>

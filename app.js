@@ -16,29 +16,52 @@ const memberTemplate = document.querySelector("#member-template");
 const formError = document.querySelector("#form-error");
 const codeField = document.querySelector("#registration-code-field");
 const codeInput = document.querySelector("#registration-code");
+const codeLabel = document.querySelector("#registration-code-label");
+const codeHint = document.querySelector("#code-hint");
+const emailInput = document.querySelector("#captain-email");
+const emailVerification = document.querySelector("#email-verification");
+const sendCodeButton = document.querySelector("#send-code");
+const sendCodeStatus = document.querySelector("#send-code-status");
 const retryInvites = document.querySelector("#retry-invites");
 const registrationContent = document.querySelector("#registration-content");
 const result = document.querySelector("#result");
 
 let nextMemberId = 1;
 let submitting = false;
+let emailMode = false;
+let sendingCode = false;
+let codeEmail = emailInput.value.trim().toLowerCase();
+let codeButtonTimer;
+const resendDeadlines = new Map();
 
 function showError(message) {
   formError.textContent = message;
   formError.hidden = !message;
 }
 
-function setRegistrationState(value, label, note = "", requiresCode = false) {
+function setRegistrationState(value, label, note = "", requiresCode = false, verification = "shared") {
   state.dataset.state = value;
   stateText.textContent = label;
   availabilityNote.textContent = note;
   availabilityNote.hidden = !note;
   if (value === "unavailable") retryButton.hidden = false;
-  const showCode = value === "open" && requiresCode;
+  emailMode = value === "open" && verification === "email";
+  const showCode = value === "open" && (requiresCode || emailMode);
+  emailVerification.hidden = !emailMode;
   codeField.hidden = !showCode;
   codeInput.disabled = !showCode;
   codeInput.required = showCode;
-  submitButton.disabled = value !== "open" || submitting;
+  codeInput.autocomplete = emailMode ? "one-time-code" : "off";
+  codeInput.inputMode = emailMode ? "numeric" : "text";
+  codeInput.maxLength = emailMode ? 6 : 128;
+  if (emailMode) codeInput.pattern = "[0-9]{6}";
+  else codeInput.removeAttribute("pattern");
+  codeLabel.textContent = emailMode ? "Код из письма" : "Код регистрации";
+  codeHint.textContent = emailMode
+    ? "Шесть цифр из письма BeibitAI (beibitai67@gmail.com)."
+    : "Код выдают организаторы хакатона.";
+  codeInput.setCustomValidity("");
+  updateActionButtons();
 }
 
 async function checkRegistration() {
@@ -56,7 +79,7 @@ async function checkRegistration() {
     if (!response.ok || typeof status.open !== "boolean") throw new Error("Invalid registration status");
 
     if (status.open) {
-      setRegistrationState("open", "Регистрация открыта", "", status.requiresCode === true);
+      setRegistrationState("open", "Регистрация открыта", "", status.requiresCode === true, status.verification);
       if (retryWasFocused) form.elements.teamName.focus();
     } else {
       setRegistrationState("closed", "Регистрация закрыта", "Приём заявок сейчас закрыт.");
@@ -68,6 +91,76 @@ async function checkRegistration() {
     retryButton.disabled = false;
   }
 }
+
+function showCodeStatus(message, error = false) {
+  sendCodeStatus.textContent = message;
+  sendCodeStatus.dataset.error = String(error);
+}
+
+function updateActionButtons() {
+  clearTimeout(codeButtonTimer);
+  const wait = Math.max(0, (resendDeadlines.get(codeEmail) ?? 0) - Date.now());
+  sendCodeButton.disabled = !emailMode || submitting || sendingCode || wait > 0;
+  submitButton.disabled = state.dataset.state !== "open" || submitting || sendingCode;
+
+  if (sendingCode) sendCodeButton.textContent = "Отправляем код…";
+  else if (wait > 0) sendCodeButton.textContent = `Повторить через ${Math.ceil(wait / 1000)} с`;
+  else sendCodeButton.textContent = "Отправить код";
+
+  if (emailMode && wait > 0) codeButtonTimer = setTimeout(updateActionButtons, Math.min(wait, 1000));
+}
+
+function syncCodeEmail() {
+  const address = emailInput.value.trim().toLowerCase();
+  if (address === codeEmail) return;
+  codeEmail = address;
+  if (emailMode) {
+    codeInput.value = "";
+    codeInput.setCustomValidity("");
+  }
+  showCodeStatus("");
+  updateActionButtons();
+}
+
+sendCodeButton.addEventListener("click", async () => {
+  syncCodeEmail();
+  if (sendCodeButton.disabled || !emailInput.reportValidity()) return;
+  const address = codeEmail;
+  const payload = { captainEmail: emailInput.value.trim(), website: form.elements.website.value };
+  sendingCode = true;
+  showCodeStatus("");
+  updateActionButtons();
+
+  try {
+    const response = await fetch(`${apiBase}/api/send-code`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(45000),
+    });
+    const data = await response.json().catch(() => null);
+    const sent = response.ok && data?.sent === true;
+    const retryAfter = Number(data?.retryAfter);
+    if (Number.isFinite(retryAfter) && retryAfter > 0) {
+      resendDeadlines.set(address, Date.now() + retryAfter * 1000);
+    } else if (sent || response.status === 429) {
+      resendDeadlines.set(address, Date.now() + 60000);
+    }
+    if (address !== codeEmail) return;
+
+    if (sent) {
+      showCodeStatus("Код отправлен. Проверьте входящие и папку «Спам».");
+    } else {
+      const message = typeof data?.error === "string" ? data.error : "Не удалось отправить код. Попробуйте ещё раз.";
+      showCodeStatus(message, true);
+    }
+  } catch {
+    if (address === codeEmail) showCodeStatus("Не удалось связаться с сервером. Попробуйте ещё раз.", true);
+  } finally {
+    sendingCode = false;
+    updateActionButtons();
+  }
+});
 
 function refreshMemberLabels() {
   Array.from(members.children).forEach((member, index) => {
@@ -124,8 +217,11 @@ form.addEventListener("input", ({ target }) => {
   showError("");
   if (target.classList.contains("github-login")) validateGitHubAccounts();
   if (target === form.elements.teamName || target === form.elements.captainName) validateName(target);
-  if (target === codeInput) codeInput.setCustomValidity(codeInput.value.trim() ? "" : "Введите код регистрации.");
+  if (target === emailInput) syncCodeEmail();
+  if (target === codeInput && !emailMode) codeInput.setCustomValidity(codeInput.value.trim() ? "" : "Введите код регистрации.");
 });
+
+emailInput.addEventListener("change", syncCodeEmail);
 
 function showRepository(url) {
   if (typeof url !== "string") return false;
@@ -175,7 +271,8 @@ function showResult(data) {
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (submitting || state.dataset.state !== "open") return;
+  if (submitting || sendingCode || state.dataset.state !== "open") return;
+  syncCodeEmail();
   showError("");
   const githubUsers = validateGitHubAccounts();
   validateName(form.elements.teamName);
@@ -193,7 +290,7 @@ form.addEventListener("submit", async (event) => {
 
   submitting = true;
   fields.disabled = true;
-  submitButton.disabled = true;
+  updateActionButtons();
   submitButton.textContent = "Отправляем заявку…";
   form.setAttribute("aria-busy", "true");
 
@@ -216,7 +313,7 @@ form.addEventListener("submit", async (event) => {
   } finally {
     submitting = false;
     fields.disabled = false;
-    submitButton.disabled = false;
+    updateActionButtons();
     submitButton.textContent = "Зарегистрировать команду";
     form.removeAttribute("aria-busy");
   }
