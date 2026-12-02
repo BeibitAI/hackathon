@@ -3,54 +3,67 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f4f5ef">
-    <meta name="description" content="Зарегистрируйте команду на университетский хакатон и получите репозиторий на GitHub для проекта.">
+    <meta name="theme-color" content="#111a17">
+    <meta name="description" content="КазУТБ хакатон: 3 часа, 4 кейса и до 3 человек в команде. Зарегистрируйте команду и получите репозиторий GitHub для проекта.">
     <meta name="registration-api" content="https://uni-hackathon-team-registration.zhuldyz-basheyeva.chatgpt.site">
-    <title>Регистрация команды · Хакатон</title>
+    <title>КазУТБ хакатон</title>
     <link rel="stylesheet" href="./styles.css">
     <script src="./app.js" defer></script>
   </head>
-  <body>
+  <body class="event-home">
     <header class="masthead">
       <div class="masthead-inner">
-        <div class="wordmark">
+        <a class="wordmark" href="#top">
           <span class="wordmark-icon" aria-hidden="true">&gt;_</span>
           <span>КазУТБ хакатон</span>
-        </div>
+        </a>
         <nav class="site-nav" aria-label="Хакатон">
-          <a href="./" aria-current="page">Регистрация</a>
-          <a href="./rules.html">Правила для участников</a>
+          <a href="#cases">Кейсы</a>
+          <a href="./rules.html">Правила</a>
           <a href="./api-key.html">Ключ Gemini API</a>
+          <a href="#register">Регистрация</a>
         </nav>
       </div>
     </header>
 
-    <main class="layout">
-      <aside class="poster" aria-labelledby="poster-heading">
-        <div class="poster-copy">
-          <p class="poster-eyebrow">Университетский хакатон</p>
-          <h2 id="poster-heading">Собери <br>команду<span>.</span></h2>
-          <p>Зарегистрируйтесь, чтобы получить общий репозиторий GitHub для вашего проекта.</p>
+    <main id="top">
+      <section class="event-hero page-width" aria-labelledby="event-title">
+        <div class="event-copy">
+          <h1 id="event-title">КазУТБ<br><span>хакатон</span></h1>
+          <p>Соберите команду, выберите кейс и за три часа сделайте рабочий проект с Gemini API.</p>
+          <a class="submit-button event-cta" href="#register">Зарегистрировать команду</a>
         </div>
-        <div class="poster-art" aria-hidden="true">
-          <div class="poster-grid"></div>
-          <div class="terminal terminal-back"></div>
-          <div class="terminal terminal-front">
-            <div class="terminal-bar"><i></i><i></i><i></i></div>
-            <div class="terminal-cursor"><span></span><span></span></div>
+        <dl class="event-format" aria-label="Формат хакатона">
+          <div><dt><strong>3</strong> часа</dt><dd>на разработку и тестирование</dd></div>
+          <div><dt><strong>4</strong> кейса</dt><dd>выберите один для своей команды</dd></div>
+          <div><dt><strong>1–3</strong> человека</dt><dd>в команде, включая капитана</dd></div>
+        </dl>
+      </section>
+
+      <section class="event-cases" id="cases" aria-labelledby="event-cases-title">
+        <div class="page-width">
+          <h2 id="event-cases-title">Кейсы на выбор</h2>
+          <div class="event-case-grid">
+            <article><h3>Кулинарный помощник</h3><p>Предложите блюда из продуктов, которые уже есть под рукой.</p></article>
+            <article><h3>Анализатор договоров</h3><p>Выделите важные условия договора и объясните их простыми словами.</p></article>
+            <article><h3>Игра</h3><p>Придумайте правила и соберите прототип, в который можно сыграть.</p></article>
+            <article><h3>Своя тема</h3><p>Выберите задачу сами и укажите её название в README.</p></article>
           </div>
         </div>
-        <p class="poster-meta"><span class="poster-meta-icon" aria-hidden="true"></span> До 3 человек в команде</p>
-      </aside>
+      </section>
 
-      <section class="registration" aria-labelledby="registration-heading">
+      <section class="event-registration page-width" id="register" aria-labelledby="registration-heading">
+        <div class="event-registration-lead">
+          <h2 id="registration-heading" tabindex="-1">Регистрация<br>команды</h2>
+          <p>Капитан заполняет заявку за всю команду. Подготовьте GitHub-логины участников.</p>
+          <a href="./rules.html">Что нужно сдать к финалу</a>
+        </div>
+        <div class="registration">
         <div id="registration-content">
           <div class="registration-state" id="registration-state" data-state="checking" role="status">
             <span class="state-dot" aria-hidden="true"></span>
             <span id="state-text">Проверяем регистрацию</span>
           </div>
-          <h1 id="registration-heading" tabindex="-1">Регистрация команды</h1>
-          <p class="registration-intro">Укажите контакты капитана и логины GitHub участников.</p>
 
           <form id="registration-form" method="post" aria-describedby="privacy-note">
             <fieldset id="registration-fields" class="form-fields">
@@ -112,7 +125,7 @@
 
         <div class="result" id="result" hidden>
           <div class="result-check" aria-hidden="true">✓</div>
-          <h1 id="result-heading" tabindex="-1">Команда зарегистрирована</h1>
+          <h3 id="result-heading" tabindex="-1">Команда зарегистрирована</h3>
           <p id="result-message">Заявка принята. Чтобы получить доступ, примите приглашения в GitHub.</p>
           <a class="submit-button result-link" id="repository-link" hidden>Открыть репозиторий</a>
           <div class="result-members" id="result-members" hidden>
@@ -121,8 +134,35 @@
             <button class="retry-button" id="retry-invites" type="button" hidden>Повторить отправку приглашений</button>
           </div>
         </div>
+        </div>
+      </section>
+
+      <section class="event-rules" aria-labelledby="event-rules-title">
+        <div class="event-rules-inner page-width">
+          <div>
+            <h2 id="event-rules-title">Правила</h2>
+            <ul class="event-rules-list">
+              <li>Выберите один из четырёх кейсов.</li>
+              <li>Используйте бесплатный Gemini API (Free Tier). <a href="./api-key.html">Как получить ключ</a>.</li>
+              <li>Загрузите в репозиторий команды код, <code>README.md</code> с названием выбранного кейса и инструкцией по запуску, а также краткое описание решения или демо.</li>
+            </ul>
+            <a class="event-rules-link" href="./rules.html">Все правила для участников</a>
+          </div>
+          <div>
+            <h3>Как оценивают <span>из 100 баллов</span></h3>
+            <dl class="event-criteria">
+              <div><dt>Соответствие кейсу</dt><dd>30</dd></div>
+              <div><dt>Работоспособность</dt><dd>25</dd></div>
+              <div><dt>Качество кода и воспроизводимость</dt><dd>20</dd></div>
+              <div><dt>Обоснованность решения</dt><dd>15</dd></div>
+              <div><dt>Тестирование</dt><dd>10</dd></div>
+            </dl>
+          </div>
+        </div>
       </section>
     </main>
+
+    <footer class="event-footer page-width"><a class="wordmark" href="#top">КазУТБ хакатон</a></footer>
 
     <template id="member-template">
       <div class="field member">
