@@ -63,7 +63,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .site-nav {
   display: flex;
   align-self: stretch;
-  gap: clamp(0.75rem, 3vw, 2rem);
+  flex-wrap: wrap;
+  gap: 0 clamp(0.75rem, 2.4vw, 1.5rem);
 }
 
 .site-nav a {
@@ -76,6 +77,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   font-size: 0.9375rem;
   font-weight: 650;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .site-nav a:hover, .site-nav [aria-current="page"] { color: var(--dark); }
@@ -607,10 +609,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 }
 
 @media (max-width: 35rem) {
-  .masthead-inner, .layout { width: calc(100% - 1.5rem); }
-  .masthead-inner { display: grid; gap: 0.35rem; padding-top: 0.65rem; }
-  .site-nav { display: grid; grid-template-columns: minmax(max-content, 0.9fr) minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 0.45rem; }
-  .site-nav a { justify-content: center; font-size: 0.875rem; line-height: 1.2; overflow-wrap: anywhere; text-align: center; }
+  .layout { width: calc(100% - 1.5rem); }
   .poster-art { display: none; }
   .layout { gap: 0.85rem; margin-top: 0.9rem; }
   .poster, .registration { padding: 1.25rem; border-radius: 1.05rem; }
@@ -635,6 +634,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   text-decoration: none;
 }
 .masthead .wordmark-icon { width: 2.25rem; background: var(--event-lime); color: var(--event-background); font-family: var(--mono); }
+.masthead .wordmark { flex-shrink: 0; }
 .masthead .site-nav a { color: var(--event-muted); }
 .masthead .site-nav a:hover, .masthead .site-nav [aria-current="page"] { color: var(--event-lime); }
 .masthead .site-nav [aria-current="page"]::after { background: var(--event-lime); }
@@ -687,6 +687,53 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .event-case-grid article { padding: 1.2rem 1.25rem; border: 1px solid #d0d8ca; border-radius: 0.7rem; background: #f8faf0; }
 .event-case-grid p { margin: 0.45rem 0 0; color: #47584c; line-height: 1.5; }
 
+.event-schedule {
+  padding-block: clamp(2.375rem, 6vw, 4.3125rem);
+  border-bottom: 1px solid var(--event-border);
+}
+
+.event-schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 0.8rem;
+}
+
+.schedule-day {
+  padding: clamp(0.9rem, 2.8vw, 1.5rem);
+  border: 1px solid var(--event-border);
+  border-radius: 0.7rem;
+  background: var(--event-panel);
+}
+
+.schedule-day-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.schedule-day-heading h3 { color: var(--event-lime); font-size: clamp(1.2rem, 2.65vw, 1.55rem); line-height: 1.2; }
+.schedule-weekday { margin: 0; color: var(--event-muted); font-size: 0.875rem; }
+.schedule-timeline { margin: 0.85rem 0 0; padding: 0; }
+
+.schedule-step {
+  display: grid;
+  grid-template-columns: minmax(4.25rem, max-content) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.7rem;
+  padding-block: 0.65rem;
+  border-top: 1px solid var(--event-border);
+  line-height: 1.45;
+}
+
+.schedule-step:last-child { padding-bottom: 0; }
+.schedule-step time { font-family: var(--mono); font-size: 0.9375rem; font-weight: 650; }
+.schedule-step-label { color: var(--event-muted); }
+.schedule-deadline time { color: var(--event-lime); }
+.schedule-deadline .schedule-step-label { color: inherit; font-weight: 650; }
+
 .event-registration, .event-rules-inner {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.35fr);
@@ -718,6 +765,8 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 
 @media (max-width: 47.5rem) {
   .event-hero, .event-registration, .event-rules-inner { grid-template-columns: minmax(0, 1fr); }
+  .masthead-inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.35rem; padding-top: 0.75rem; }
+  .masthead .site-nav a { padding-inline: 0; }
   .event-format { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0.8rem 0; }
   .event-format > div { padding: 0.55rem 0.8rem; }
   .event-format > div + div { border-top: 0; border-left: 1px solid var(--event-border); }
@@ -728,9 +777,8 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 
 @media (max-width: 40rem) {
   .page-width, .masthead-inner { width: calc(100% - 2rem); }
-  .masthead-inner { display: grid; gap: 0.35rem; padding-top: 0.75rem; }
-  .masthead .site-nav { display: flex; flex-wrap: wrap; column-gap: 0.9rem; row-gap: 0; }
-  .masthead .site-nav a { min-height: 2.5rem; padding-inline: 0; }
+  .event-schedule-grid { grid-template-columns: minmax(0, 1fr); }
+  .masthead .site-nav a { font-size: 0.875rem; }
 }
 
 @media (max-width: 30rem) {

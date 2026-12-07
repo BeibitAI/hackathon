@@ -7,7 +7,7 @@
     <meta name="description" content="KazUTB AI Hack: 24 часа, 4 кейса и до 3 человек в команде. Зарегистрируйте команду и получите репозиторий GitHub для проекта.">
     <meta name="registration-api" content="https://uni-hackathon-team-registration.zhuldyz-basheyeva.chatgpt.site">
     <title>KazUTB AI Hack</title>
-    <link rel="stylesheet" href="./styles.css?v=team-details">
+    <link rel="stylesheet" href="./styles.css?v=event-schedule">
     <script src="./app.js?v=team-details" defer></script>
   </head>
   <body class="event-home">
@@ -18,6 +18,7 @@
           <span>KazUTB AI Hack</span>
         </a>
         <nav class="site-nav" aria-label="Хакатон">
+          <a href="#schedule">Расписание</a>
           <a href="#cases">Кейсы</a>
           <a href="./rules.html">Правила</a>
           <a href="./api-key.html">Ключ Gemini API</a>
@@ -30,7 +31,7 @@
       <section class="event-hero page-width" aria-labelledby="event-title">
         <div class="event-copy">
           <h1 id="event-title">KazUTB <br><span>AI Hack</span></h1>
-          <p>Соберите команду, выберите кейс и за 24 часа сделайте рабочий проект с Gemini API.</p>
+          <p>10–11 декабря в университете. Соберите команду и за 24 часа сделайте рабочий AI-проект на Gemini API. Участвуют только студенты KazUTB.</p>
           <a class="submit-button event-cta" href="#register">Зарегистрировать команду</a>
         </div>
         <dl class="event-format" aria-label="Формат хакатона">
@@ -52,10 +53,39 @@
         </div>
       </section>
 
+      <section class="event-schedule" id="schedule" aria-labelledby="event-schedule-title">
+        <div class="page-width">
+          <h2 id="event-schedule-title">Расписание</h2>
+          <div class="event-schedule-grid">
+            <article class="schedule-day">
+              <header class="schedule-day-heading">
+                <h3><time datetime="2026-12-10">10 декабря</time></h3>
+                <span class="schedule-weekday">Четверг</span>
+              </header>
+              <ol class="schedule-timeline" role="list">
+                <li class="schedule-step"><time datetime="2026-12-10T11:00">11:00</time><span class="schedule-step-label">Открытие хакатона</span></li>
+                <li class="schedule-step"><time datetime="2026-12-10T12:00">12:00</time><span class="schedule-step-label">Старт работы над проектами</span></li>
+                <li class="schedule-step"><time datetime="2026-12-10T23:59">23:59</time><span class="schedule-step-label">Окончание регистрации</span></li>
+              </ol>
+            </article>
+            <article class="schedule-day">
+              <header class="schedule-day-heading">
+                <h3><time datetime="2026-12-11">11 декабря</time></h3>
+                <span class="schedule-weekday">Пятница</span>
+              </header>
+              <ol class="schedule-timeline" role="list">
+                <li class="schedule-step schedule-deadline"><time datetime="2026-12-11T12:00">12:00</time><span class="schedule-step-label">Дедлайн сдачи проектов</span></li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <section class="event-registration page-width" id="register" aria-labelledby="registration-heading">
         <div class="event-registration-lead">
           <h2 id="registration-heading" tabindex="-1">Регистрация<br>команды</h2>
           <p>Капитан заполняет заявку за всю команду. Подготовьте ФИО, учебные группы и логины GitHub участников.</p>
+          <p><strong>Регистрация до <time datetime="2026-12-10T23:59">10 декабря, 23:59</time>.</strong></p>
           <a href="./rules.html">Что нужно сдать к финалу</a>
         </div>
         <div class="registration">
