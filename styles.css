@@ -328,8 +328,6 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   line-height: 1.45;
 }
 
-.field .participant-label { font-size: 0.875rem; }
-
 .handle-input { position: relative; min-width: 0; }
 
 .handle-input span {
@@ -346,16 +344,22 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .members { display: grid; gap: 0.7rem; }
 .members:not(:empty) { margin-top: 0.7rem; }
 
-.member-controls {
+.member {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0.55rem;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
 }
+
+.member-header { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.member-title { margin: 0; font-weight: 750; }
 
 .remove-member {
   display: grid;
   place-items: center;
-  min-width: 3rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
   border: 1px solid var(--line);
   border-radius: 0.6rem;
   background: var(--paper);

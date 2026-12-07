@@ -165,7 +165,7 @@ sendCodeButton.addEventListener("click", async () => {
 function refreshMemberLabels() {
   Array.from(members.children).forEach((member, index) => {
     const number = index + 1;
-    member.querySelector("label").textContent = `Участник ${number}`;
+    member.querySelector(".member-title").textContent = `Участник ${number}`;
     member.querySelector("button").setAttribute("aria-label", `Удалить участника ${number}`);
   });
   addButton.disabled = members.children.length >= maxAccounts - 1;
@@ -174,9 +174,18 @@ function refreshMemberLabels() {
 addButton.addEventListener("click", () => {
   if (addButton.disabled) return;
   const row = memberTemplate.content.firstElementChild.cloneNode(true);
-  const input = row.querySelector("input");
-  input.id = `member-github-${nextMemberId++}`;
-  row.querySelector("label").htmlFor = input.id;
+  const memberId = `member-${nextMemberId++}`;
+  const title = row.querySelector(".member-title");
+  title.id = `${memberId}-title`;
+  row.setAttribute("aria-labelledby", title.id);
+  for (const field of row.querySelectorAll(".field")) {
+    const input = field.querySelector("input");
+    const label = field.querySelector("label");
+    input.id = `${memberId}-${input.dataset.memberField}`;
+    label.id = `${input.id}-label`;
+    label.htmlFor = input.id;
+    input.setAttribute("aria-labelledby", `${title.id} ${label.id}`);
+  }
   row.querySelector("button").addEventListener("click", () => {
     const nextInput = row.nextElementSibling?.querySelector("input");
     row.remove();
@@ -187,7 +196,7 @@ addButton.addEventListener("click", () => {
   });
   members.append(row);
   refreshMemberLabels();
-  input.focus();
+  row.querySelector("input").focus();
 });
 
 function validateGitHubAccounts() {
@@ -208,15 +217,21 @@ function validateGitHubAccounts() {
   });
 }
 
-function validateName(input) {
+function validateTrimmedText(input) {
   const length = input.value.trim().length;
-  input.setCustomValidity(input.value && (length < 2 || length > 80) ? "Введите от 2 до 80 символов." : "");
+  const minLength = Math.max(1, input.minLength);
+  let message = "";
+  if (!length && input.value) message = "Заполните это поле.";
+  else if (length && (length < minLength || length > input.maxLength)) {
+    message = `Введите от ${minLength} до ${input.maxLength} символов.`;
+  }
+  input.setCustomValidity(message);
 }
 
 form.addEventListener("input", ({ target }) => {
   showError("");
   if (target.classList.contains("github-login")) validateGitHubAccounts();
-  if (target === form.elements.teamName || target === form.elements.captainName) validateName(target);
+  if (target.hasAttribute("data-trimmed-text")) validateTrimmedText(target);
   if (target === emailInput) syncCodeEmail();
   if (target === codeInput && !emailMode) codeInput.setCustomValidity(codeInput.value.trim() ? "" : "Введите код регистрации.");
 });
@@ -275,15 +290,20 @@ form.addEventListener("submit", async (event) => {
   syncCodeEmail();
   showError("");
   const githubUsers = validateGitHubAccounts();
-  validateName(form.elements.teamName);
-  validateName(form.elements.captainName);
+  form.querySelectorAll("[data-trimmed-text]").forEach(validateTrimmedText);
   if (!form.reportValidity()) return;
 
   const payload = {
     teamName: form.elements.teamName.value.trim(),
     captainName: form.elements.captainName.value.trim(),
+    captainGroup: form.elements.captainGroup.value.trim(),
+    captainTelegram: form.elements.captainTelegram.value.trim(),
     captainEmail: form.elements.captainEmail.value.trim(),
     githubUsers,
+    members: Array.from(members.children, (member) => ({
+      fullName: member.querySelector('[data-member-field="full-name"]').value.trim(),
+      group: member.querySelector('[data-member-field="group"]').value.trim(),
+    })),
     website: form.elements.website.value,
   };
   if (!codeInput.disabled) payload.registrationCode = codeInput.value.trim();

@@ -7,8 +7,8 @@
     <meta name="description" content="КазУТБ хакатон: 24 часа, 4 кейса и до 3 человек в команде. Зарегистрируйте команду и получите репозиторий GitHub для проекта.">
     <meta name="registration-api" content="https://uni-hackathon-team-registration.zhuldyz-basheyeva.chatgpt.site">
     <title>КазУТБ хакатон</title>
-    <link rel="stylesheet" href="./styles.css">
-    <script src="./app.js" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=team-details">
+    <script src="./app.js?v=team-details" defer></script>
   </head>
   <body class="event-home">
     <header class="masthead">
@@ -55,7 +55,7 @@
       <section class="event-registration page-width" id="register" aria-labelledby="registration-heading">
         <div class="event-registration-lead">
           <h2 id="registration-heading" tabindex="-1">Регистрация<br>команды</h2>
-          <p>Капитан заполняет заявку за всю команду. Подготовьте GitHub-логины участников.</p>
+          <p>Капитан заполняет заявку за всю команду. Подготовьте ФИО, учебные группы и логины GitHub участников.</p>
           <a href="./rules.html">Что нужно сдать к финалу</a>
         </div>
         <div class="registration">
@@ -69,12 +69,22 @@
             <fieldset id="registration-fields" class="form-fields">
               <div class="field">
                 <label for="team-name">Название команды</label>
-                <input id="team-name" name="teamName" type="text" placeholder="Например, Байт за байтом" minlength="2" maxlength="80" required>
+                <input id="team-name" name="teamName" type="text" placeholder="Например, Байт за байтом" minlength="2" maxlength="80" data-trimmed-text required>
               </div>
               <div class="contact-fields">
                 <div class="field">
-                  <label for="captain-name">Имя капитана</label>
-                  <input id="captain-name" name="captainName" type="text" autocomplete="name" placeholder="Имя и фамилия" minlength="2" maxlength="80" required>
+                  <label for="captain-name">ФИО капитана</label>
+                  <input id="captain-name" name="captainName" type="text" autocomplete="name" placeholder="Фамилия, имя, отчество" minlength="2" maxlength="80" data-trimmed-text required>
+                </div>
+                <div class="field">
+                  <label for="captain-group">Учебная группа капитана</label>
+                  <input id="captain-group" name="captainGroup" type="text" autocomplete="off" maxlength="80" data-trimmed-text required>
+                </div>
+              </div>
+              <div class="contact-fields">
+                <div class="field">
+                  <label for="captain-telegram">Telegram капитана</label>
+                  <input id="captain-telegram" name="captainTelegram" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@username или t.me/username" maxlength="128" data-trimmed-text required>
                 </div>
                 <div class="field">
                   <label for="captain-email">Почта капитана</label>
@@ -91,10 +101,10 @@
                 <p class="field-hint" id="code-hint">Код выдают организаторы хакатона.</p>
               </div>
               <fieldset class="github-fields" aria-describedby="github-hint">
-                <legend>Аккаунты GitHub</legend>
-                <p class="field-hint" id="github-hint">Приглашения в репозиторий придут на эти аккаунты.</p>
+                <legend>Состав команды</legend>
+                <p class="field-hint" id="github-hint">Приглашения в репозиторий придут на указанные аккаунты GitHub.</p>
                 <div class="field">
-                  <label class="participant-label" for="captain-github">Капитан</label>
+                  <label for="captain-github">Логин GitHub капитана</label>
                   <div class="handle-input">
                     <span aria-hidden="true">@</span>
                     <input id="captain-github" class="github-login" type="text" placeholder="github-логин" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" required>
@@ -118,7 +128,7 @@
               <button class="retry-button" id="retry-button" type="button" hidden>Проверить ещё раз</button>
               <p class="field-hint" id="availability-note" hidden></p>
             </div>
-            <p class="privacy-note" id="privacy-note">Почта капитана нужна для связи по заявке. Логины GitHub используются для отправки приглашений.</p>
+            <p class="privacy-note" id="privacy-note">ФИО и учебные группы нужны для регистрации. Почта и Telegram капитана используются для связи с командой, а логины GitHub — для приглашений в репозиторий.</p>
             <noscript><p class="feedback">Для отправки заявки включите JavaScript.</p></noscript>
           </form>
         </div>
@@ -165,14 +175,27 @@
     <footer class="event-footer page-width"><a class="wordmark" href="#top">КазУТБ хакатон</a></footer>
 
     <template id="member-template">
-      <div class="field member">
-        <label class="participant-label"></label>
-        <div class="member-controls">
+      <div class="member" role="group">
+        <div class="member-header">
+          <p class="member-title"></p>
+          <button class="remove-member" type="button"><span aria-hidden="true">×</span></button>
+        </div>
+        <div class="contact-fields">
+          <div class="field">
+            <label>ФИО</label>
+            <input type="text" data-member-field="full-name" autocomplete="off" placeholder="Фамилия, имя, отчество" minlength="2" maxlength="80" data-trimmed-text required>
+          </div>
+          <div class="field">
+            <label>Учебная группа</label>
+            <input type="text" data-member-field="group" autocomplete="off" maxlength="80" data-trimmed-text required>
+          </div>
+        </div>
+        <div class="field">
+          <label>Логин GitHub</label>
           <div class="handle-input">
             <span aria-hidden="true">@</span>
-            <input class="github-login" type="text" placeholder="github-логин" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" required>
+            <input class="github-login" type="text" data-member-field="github" placeholder="github-логин" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" required>
           </div>
-          <button class="remove-member" type="button"><span aria-hidden="true">×</span></button>
         </div>
       </div>
     </template>
